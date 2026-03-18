@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CENTRE | streetwear culture & shop</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="a.css">
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- █████████ LOADING SCREEN █████████ -->
+    <div class="loading" id="loading">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <span>C</span><span>E</span><span>N</span><span>T</span><span>R</span><span>E</span>
+            </div>
+            <div class="loading-bar-container">
+                <div class="loading-bar" id="loadingBar"></div>
+            </div>
+            <div class="loading-percent" id="loadingPercent">0%</div>
+        </div>
+        <canvas id="loadingCanvas"></canvas>
+    </div>
+
+    <!-- █████████ LOGIN MODAL █████████ -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-user"></i> entrar / cadastrar</h2>
+                <button class="modal-close" id="loginClose"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <!-- Abas -->
+                <div class="modal-tabs">
+                    <button class="modal-tab active" id="loginTab">entrar</button>
+                    <button class="modal-tab" id="registerTab">cadastrar</button>
+                </div>
+                
+                <!-- Formulário Login -->
+                <form id="loginForm" class="modal-form active">
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-envelope"></i> e-mail</label>
+                        <input type="email" id="loginEmail" placeholder="seu@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-lock"></i> senha</label>
+                        <input type="password" id="loginPassword" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">entrar</button>
+                </form>
+                
+                <!-- Formulário Cadastro -->
+                <form id="registerForm" class="modal-form">
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-user"></i> nome completo</label>
+                        <input type="text" id="registerName" placeholder="seu nome" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-envelope"></i> e-mail</label>
+                        <input type="email" id="registerEmail" placeholder="seu@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-lock"></i> senha</label>
+                        <input type="password" id="registerPassword" placeholder="mínimo 6 caracteres" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">cadastrar</button>
+                </form>
+                
+                <p class="modal-message" id="loginMessage"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- █████████ PERFIL MODAL █████████ -->
+    <div class="modal" id="profileModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-circle-user"></i> meu perfil</h2>
+                <button class="modal-close" id="profileClose"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="profile-info" id="profileInfo">
+                    <!-- Preenchido via JS -->
+                </div>
+                <div class="profile-orders">
+                    <h3>meus pedidos</h3>
+                    <div id="profileOrders" class="profile-orders-list">
+                        <!-- Pedidos via JS -->
+                    </div>
+                </div>
+                <button class="btn btn-outline btn-block" id="logoutBtn">sair da conta</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- █████████ CARRINHO MODAL █████████ -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-modal-content">
+            <div class="cart-modal-header">
+                <h2><i class="fa-solid fa-bag-shopping"></i> seu carrinho</h2>
+                <button class="cart-close" id="cartClose"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="cart-modal-body" id="cartItems"></div>
+            <div class="cart-modal-footer">
+                <!-- Cálculo de Frete -->
+                <div class="cart-shipping">
+                    <input type="text" id="cepInput" placeholder="CEP para frete" maxlength="9">
+                    <button class="btn btn-outline btn-sm" id="calcShipping">calcular</button>
+                </div>
+                <div class="cart-shipping-result" id="shippingResult"></div>
+                
+                <div class="cart-total">
+                    <span>subtotal:</span>
+                    <span id="cartSubtotal">R$ 0,00</span>
+                </div>
+                <div class="cart-total">
+                    <span>frete:</span>
+                    <span id="cartShipping">R$ 0,00</span>
+                </div>
+                <div class="cart-total total">
+                    <span>total:</span>
+                    <span id="cartTotal">R$ 0,00</span>
+                </div>
+                
+                <button class="btn btn-primary btn-cart-checkout" id="checkoutBtn">
+                    finalizar compra <i class="fa-regular fa-credit-card"></i>
+                </button>
+                <button class="btn btn-outline btn-cart-clear" id="clearCartBtn">
+                    limpar carrinho
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- █████████ CHECKOUT MODAL █████████ -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-credit-card"></i> finalizar compra</h2>
+                <button class="modal-close" id="checkoutClose"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <!-- Resumo do pedido -->
+                <div class="checkout-summary" id="checkoutSummary"></div>
+                
+                <!-- Opções de pagamento -->
+                <div class="payment-methods">
+                    <h3>forma de pagamento</h3>
+                    
+                    <!-- PIX -->
+                    <div class="payment-method">
+                        <input type="radio" name="payment" id="paymentPix" checked>
+                        <label for="paymentPix">
+                            <i class="fa-brands fa-pix"></i> PIX
+                        </label>
+                        <div class="payment-details" id="pixDetails">
+                            <div class="pix-qr">
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=00020126580014BR.GOV.BCB.PIX0136centrestreet@payment.com52040000530398654041.005802BR5913CENTRE%20STORE6009SAO%20PAULO62070503***6304E7F5" alt="QR Code PIX">
+                            </div>
+                            <p><strong>chave PIX:</strong> centrestreet@payment.com</p>
+                            <p>escaneie o QR Code ou copie a chave</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Cartão de Crédito -->
+                    <div class="payment-method">
+                        <input type="radio" name="payment" id="paymentCard">
+                        <label for="paymentCard">
+                            <i class="fa-regular fa-credit-card"></i> Cartão de Crédito
+                        </label>
+                        <div class="payment-details" id="cardDetails">
+                            <div class="form-group">
+                                <label>número do cartão</label>
+                                <input type="text" placeholder="**** **** **** ****">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>validade</label>
+                                    <input type="text" placeholder="MM/AA">
+                                </div>
+                                <div class="form-group">
+                                    <label>CVV</label>
+                                    <input type="text" placeholder="***">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>nome no cartão</label>
+                                <input type="text" placeholder="como está no cartão">
+                            </div>
+                            <div class="form-group">
+                                <label>parcelas</label>
+                                <select>
+                                    <option>1x sem juros</option>
+                                    <option>2x sem juros</option>
+                                    <option>3x sem juros</option>
+                                    <option>4x com juros</option>
+                                    <option>5x com juros</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Boleto -->
+                    <div class="payment-method">
+                        <input type="radio" name="payment" id="paymentBoleto">
+                        <label for="paymentBoleto">
+                            <i class="fa-solid fa-barcode"></i> Boleto Bancário
+                        </label>
+                        <div class="payment-details" id="boletoDetails">
+                            <p>✓ pagamento em até 3 dias úteis</p>
+                            <p>✓ emissão gratuita</p>
+                            <button class="btn btn-outline btn-sm">gerar boleto</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary btn-block btn-finalize" id="finalizePurchase">
+                    confirmar pagamento
+                </button>
+                <p class="modal-message" id="checkoutMessage"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- █████████ NOTIFICAÇÃO TOAST █████████ -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- █████████ CABEÇALHO █████████ -->
+    <header class="header" id="header">
+        <div class="logo">
+            <h1>CENTRE<span>.</span></h1>
+        </div>
+        <nav class="nav">
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active">início</a></li>
+                <li><a href="#destaques" class="nav-link">destaques</a></li>
+                <li><a href="#lancamentos" class="nav-link">lançamentos</a></li>
+                <li><a href="#sobre" class="nav-link">sobre</a></li>
+                <li><a href="#contato" class="nav-link">contato</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <button class="user-icon" id="userIcon">
+                <i class="fa-regular fa-circle-user"></i>
+            </button>
+            <button class="cart-icon" id="cartIcon">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+            <button class="menu-toggle" id="menuToggle" aria-label="menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- █████████ HOME / HERO █████████ -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="hero-tag">#streetwear</span>
+            <h2 class="hero-title">autêntico<br><span>por natureza</span></h2>
+            <p class="hero-text">curadoria exclusiva dos tênis que definem a cultura urbana.</p>
+            <div class="hero-buttons">
+                <a href="#destaques" class="btn btn-primary">explorar <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="#sobre" class="btn btn-outline">história</a>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <span>role</span>
+            <i class="fa-solid fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- █████████ DESTAQUES █████████ -->
+    <section id="destaques" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">🔥 hype da vez</span>
+                <h2 class="section-title">destaques da <span>semana</span></h2>
+            </div>
+            <div class="card-grid" id="cardGrid"></div>
+        </div>
+    </section>
+
+    <!-- █████████ LANÇAMENTOS █████████ -->
+    <section id="lancamentos" class="section lancamentos">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">📅 próximos drops</span>
+                <h2 class="section-title">lançamentos <span>imperdíveis</span></h2>
+            </div>
+            <div class="lancamentos-grid" id="lancamentosGrid"></div>
+        </div>
+    </section>
+
+    <!-- █████████ SOBRE █████████ -->
+    <section id="sobre" class="section sobre">
+        <div class="container">
+            <div class="sobre-wrapper">
+                <div class="sobre-content">
+                    <span class="section-subtitle">// sobre nós</span>
+                    <h2 class="section-title">street <span>culture</span></h2>
+                    <p class="sobre-text">CENTRE não é só uma loja. É um ponto de encontro para quem vive as ruas, respira arte e calça atitude. Curadoria afiada, drops limitados e a essência do streetwear mundial.</p>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="500">0</span>
+                            <span class="stat-label">produtos</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="50">0</span>
+                            <span class="stat-label">marcas</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="10k">0</span>
+                            <span class="stat-label">clientes</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="sobre-image">
+                    <img src="https://images.unsplash.com/photo-1516478177764-9fe5bd7e9717?q=80&w=2070&auto=format&fit=crop" alt="street style">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- █████████ CONTATO / NEWSLETTER █████████ -->
+    <section id="contato" class="section contato">
+        <div class="container">
+            <div class="newsletter-card">
+                <h2 class="section-title">fique por <span>dentro</span></h2>
+                <p>receba os drops exclusivos antes de todo mundo.</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="seu melhor e-mail" id="emailInput" required>
+                    <button type="submit" class="btn btn-primary">assinar <i class="fa-regular fa-paper-plane"></i></button>
+                </form>
+                <p class="form-message" id="formMessage"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- █████████ RODAPÉ █████████ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>CENTRE<span>.</span></h3>
+                    <p>desde 2025 · cultura de rua</p>
+                </div>
+                <div class="footer-social">
+                    <a href="#" aria-label="instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" aria-label="youtube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#" aria-label="tiktok"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 CENTRE. todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÃO TOPO -->
+    <button class="back-to-top" id="backToTop" aria-label="voltar ao topo">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- JS -->
+    <script src="a.js"></script>
+</body>
+</html>
